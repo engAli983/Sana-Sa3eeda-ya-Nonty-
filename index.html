@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>إلى نونتي.. منى | بداية عامٍ جديدٍ معكِ</title>
+
+  <!-- Luxury Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fullscreen 3D WebGL Canvas -->
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Custom Cursor Glow (Desktop) -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Intro / Preloader Overlay -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-backdrop"></div>
+    <div class="intro-card">
+      <div class="monogram-ring">
+        <span class="monogram-text">ن &amp; ع</span>
+      </div>
+      <p class="intro-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <h1 class="intro-title">إلى نونتي.. <span class="gold-shimmer">منى</span></h1>
+      <p class="intro-subtitle">
+        عامٌ جديدٌ يُزهر في عمري لأنكِ فيه..<br />
+        هديةٌ صُمّمت من نبض القلب، من <strong class="ali-name">علي</strong> إليكِ وحدكِ
+      </p>
+      <button id="enter-btn" class="luxury-btn">
+        <span class="btn-glow"></span>
+        <span class="btn-label">ابدئي الرحلة يا نونتي ✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Audio Controls -->
+  <header id="top-bar" class="top-bar hidden">
+    <div class="brand-badge">
+      <span class="pulse-dot"></span>
+      <span>علي ✦ منى (نونتي)</span>
+    </div>
+
+    <nav class="chapter-nav" aria-label="فصول الرحلة">
+      <button class="nav-pill active" data-chapter="0">١. التكوّن</button>
+      <button class="nav-pill" data-chapter="1">٢. نونتي</button>
+      <button class="nav-pill" data-chapter="2">٣. رسائلي</button>
+      <button class="nav-pill" data-chapter="3">٤. ميثاقنا</button>
+    </nav>
+
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button id="toggle-ui-btn" class="icon-btn" title="إخفاء / إظهار الكلام" aria-label="إخفاء أو إظهار الكلام">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+
+      <button id="audio-toggle" class="icon-btn" title="تشغيل / إيقاف الصوت" aria-label="الصوت">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive HUD & Chapter Content -->
+  <main id="ui-layer" class="ui-layer hidden">
+    <!-- Chapter 0: Assembling Heart -->
+    <section class="chapter-panel active" data-chapter="0">
+      <div class="glass-hero">
+        <span class="chapter-tag">الفصل الأول ✦ ميلادُ قلبٍ</span>
+        <h2 class="hero-heading">من شتاتِ الكون.. <span class="rose-text">اجتمع قلبي لكِ</span></h2>
+        <p class="hero-desc">
+          هكذا كنتُ قبلكِ يا نونتي؛ ذرّاتٍ تائهةً في الفضاء، حتى أذن الله أن يجمعنا، فتكوّن هذا القلبُ نابضًا باسمكِ.
+        </p>
+        <div class="action-row">
+          <button id="scatter-reassemble-btn" class="secondary-btn">
+            <span>✨ بعثرِ الذرّات وأعد جمعها</span>
+          </button>
+          <button class="luxury-btn next-chapter-btn" data-next="1">
+            <span class="btn-label">التالي: اسمكِ في السماء ←</span>
+          </button>
+        </div>
+        <p class="hint-text">حرّكي المؤشر أو المس الشاشة لتدوير القلب، واضغطي في أي مكان لإرسال نبضة نور</p>
+      </div>
+    </section>
+
+    <!-- Chapter 1: Celestial Name / Twin Rings -->
+    <section class="chapter-panel" data-chapter="1">
+      <div class="glass-hero">
+        <span class="chapter-tag">الفصل الثاني ✦ قمرُ أيامي</span>
+        <h2 class="hero-heading">اللهم بارك لي في <span class="gold-shimmer">منى</span></h2>
+        <p class="hero-desc">
+          لا أحتفلُ بأرقامٍ تتبدّل، بل أحمدُ الله على عامٍ جديدٍ يبدأُ وأنتِ رفيقةُ الدرب، ونورُ العين، وأجملُ أقداري.
+        </p>
+        <div class="dua-banner">
+          « اللهم احفظ لي نونتي، وبارك لنا في عامنا هذا، واجمعنا دائمًا على طاعتك ومودّتك »
+        </div>
+        <div class="action-row">
+          <button class="luxury-btn next-chapter-btn" data-next="2">
+            <span class="btn-label">التالي: رسائل من علي ←</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Love Letters & Du'a Cards -->
+    <section class="chapter-panel" data-chapter="2">
+      <div class="cards-stage">
+        <div class="section-header-compact">
+          <span class="chapter-tag">الفصل الثالث ✦ من قلبِ علي</span>
+          <h2 class="hero-heading">كلماتٌ تليقُ بـ <span class="rose-text">نونتي</span></h2>
+        </div>
+
+        <div class="cards-grid">
+          <article class="love-card" data-tilt>
+            <div class="card-ornament">🕊️</div>
+            <h3>دعائي لكِ</h3>
+            <p>
+              اللهم إني أستودعك قلبَ منى وسعادتها وراحتها، اللهم ارزقها في هذا العام فرحةً لا تزول، ورضًا يملأ روحها، وبارك لي في وجودها.
+            </p>
+          </article>
+
+          <article class="love-card featured" data-tilt>
+            <div class="card-ornament">🌹</div>
+            <h3>يا نونتي..</h3>
+            <p>
+              سنة جديدة بتبدأ وإنتي معايا، وده لوحده رزق كبير يستاهل ألف حمد وشكر. وجودك بيحوّل كل يوم عادي لعيد، وبيخليني أحب الدنيا بيكي.
+            </p>
+          </article>
+
+          <article class="love-card" data-tilt>
+            <div class="card-ornament">✨</div>
+            <h3>وعدي لكِ</h3>
+            <p>
+              سأظلّ لكِ السندَ والسكينة، أُحبّكِ في كلّ عامٍ أكثر مما مضى، وأدعو الله أن يُديمكِ لي نعمةً لا تغيب أبدًا.
+            </p>
+          </article>
+        </div>
+
+        <div class="action-row centered">
+          <button id="open-secret-letter" class="secondary-btn">
+            <span>💌 افتحي الرسالة الخاصة</span>
+          </button>
+          <button class="luxury-btn next-chapter-btn" data-next="3">
+            <span class="btn-label">التالي: ميثاقنا الأبدي ←</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Finale - Infinity Twin Hearts -->
+    <section class="chapter-panel" data-chapter="3">
+      <div class="glass-hero finale-hero">
+        <span class="chapter-tag">الفصل الرابع ✦ إلى الأبد بإذن الله</span>
+        <h2 class="hero-heading">عامٌ سعيدٌ بوجودكِ.. <span class="gold-shimmer">يا كلّ دنيتي</span></h2>
+        <p class="hero-desc">
+          أنتِ البدايةُ الجميلة، والختامُ الأجمل، وكلُّ ما بينهما من حبٍّ ومودّةٍ ورحمة.
+        </p>
+
+        <div class="finale-stats">
+          <div class="stat-pill">
+            <span class="stat-label">نبضاتُ الشوق</span>
+            <span id="heartbeat-counter" class="stat-value">∞</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">التوقيع</span>
+            <span class="stat-value signature">علي ♥ نونتي</span>
+          </div>
+        </div>
+
+        <div class="action-row centered">
+          <button id="celebrate-light-btn" class="luxury-btn">
+            <span class="btn-label">✨ أضيئي سماءنا بالحب</span>
+          </button>
+          <button id="replay-btn" class="secondary-btn">
+            <span>↺ إعادة الرحلة من البداية</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secret Wax-Seal Letter Modal -->
+  <div id="letter-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="letter-envelope">
+      <button id="close-modal" class="close-modal-btn" aria-label="إغلاق">✕</button>
+      <div class="wax-seal">ع ♥ ن</div>
+      <p class="letter-date">بدايةُ عامٍ جديدٍ يجمعنا</p>
+      <h3 class="letter-title">إلى حبيبتي منى (نونتي)..</h3>
+      <div class="letter-body">
+        <p>
+          أردتُ أن أبدأ معكِ هذا العام بطريقةٍ تليقُ بمكانتكِ في قلبي؛ بعيدًا عن صخبِ الدنيا، وبكلِّ ما أوتيتُ من صدقٍ ودعاء.
+        </p>
+        <p>
+          أنتِ لستِ مجرّد اسمٍ في حياتي، أنتِ الطمأنينةُ التي أدعو الله أن يديمها عليّ، وأنتِ الضحكةُ التي تُهوّن كلّ تعب. شكرًا لأنكِ معي، وشكرًا لأنكِ «نونتي» التي لا تُشبه أحدًا.
+        </p>
+        <p class="letter-dua">
+          أسأل الله أن يجعل هذه السنةَ بدايةَ خيرٍ وبركةٍ وفرحٍ لا ينقطع لنا معًا.
+        </p>
+      </div>
+      <div class="letter-sign">
+        <span>بكلِّ حبّي،</span>
+        <strong>علي</strong>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
